@@ -1,0 +1,644 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  Internal Error (os_windows_x86.cpp:143), pid=1908, tid=19612
+#  guarantee(result == EXCEPTION_CONTINUE_EXECUTION) failed: Unexpected result from topLevelExceptionFilter
+#
+# JRE version: Java(TM) SE Runtime Environment (17.0.12+8) (build 17.0.12+8-LTS-286)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (17.0.12+8-LTS-286, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfile.encoding=UTF8 -ea -Xmx1024m 
+
+Host: Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz, 8 cores, 15G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Thu Sep  4 09:55:02 2025 대한민국 표준시 elapsed time: 0.596092 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001e3fa2e14c0):  JavaThread "Python Reference Queue" daemon [_thread_in_native, id=19612, stack(0x000000316b400000,0x000000316b6e0000)]
+
+Stack: [0x000000316b400000,0x000000316b6e0000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  0x00007ff87286a04a
+C  0x00007ff8729ca4ed
+C  0x00007ff8729cbe33
+C  0x00007ff8729cc457
+C  0x00007ff872434fea
+C  0x00007ff872869bbc
+C  [ntdll.dll+0xa28bf]
+C  [ntdll.dll+0x52554]
+C  [ntdll.dll+0xa13ce]
+C  0x00007ff88569ee74
+C  0x00007ff88569eeb2
+C  0x00007ff8855b4726
+C  0x00007ff8855b6f93
+C  0x00007ff8ca893ecb
+C  [python313.dll+0x5ece4]
+C  [python313.dll+0x5e7f6]
+C  [python313.dll+0x5e76b]
+C  [python313.dll+0x5e71c]
+C  [python313.dll+0x5e1b4]
+C  [python313.dll+0x5f0ec]
+C  [python313.dll+0xd4cd4]
+C  0x00007ff89d099d67
+C  0x000001e39241d5d6
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  org.jpype.ref.JPypeReferenceNative.wake()V+0
+j  org.jpype.ref.JPypeReferenceQueue$Worker.run()V+42
+j  java.lang.Thread.run()V+11 java.base@17.0.12
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000001e380fb1a00, length=15, elements={
+0x000001e3fa2e0080, 0x000001e3fa2e0590, 0x000001e3fa2db490, 0x000001e3fa2e0aa0,
+0x000001e3fa2ddd10, 0x000001e3fa2dbeb0, 0x000001e3fa2dc3c0, 0x000001e3fa4232c0,
+0x000001e3fa423810, 0x000001e3fa2dcde0, 0x000001e3fa2dd2f0, 0x000001e3fa2de220,
+0x000001e3fa2e14c0, 0x000001e3fa423d60, 0x000001e3fa425d40
+}
+
+Java Threads: ( => current thread )
+  0x000001e3fa2e0080 JavaThread "main" [_thread_in_Java, id=11932, stack(0x0000003161a00000,0x0000003161ce0000)]
+  0x000001e3fa2e0590 JavaThread "Reference Handler" daemon [_thread_blocked, id=6060, stack(0x0000003169180000,0x0000003169460000)]
+  0x000001e3fa2db490 JavaThread "Finalizer" daemon [_thread_blocked, id=18948, stack(0x0000003169460000,0x0000003169740000)]
+  0x000001e3fa2e0aa0 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=9968, stack(0x0000003169740000,0x0000003169a20000)]
+  0x000001e3fa2ddd10 JavaThread "Attach Listener" daemon [_thread_blocked, id=16008, stack(0x0000003169a20000,0x0000003169d00000)]
+  0x000001e3fa2dbeb0 JavaThread "Service Thread" daemon [_thread_blocked, id=18628, stack(0x0000003169d00000,0x0000003169fe0000)]
+  0x000001e3fa2dc3c0 JavaThread "Monitor Deflation Thread" daemon [_thread_blocked, id=1488, stack(0x0000003169fe0000,0x000000316a2c0000)]
+  0x000001e3fa4232c0 JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=13548, stack(0x000000316a2c0000,0x000000316a5a0000)]
+  0x000001e3fa423810 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=18144, stack(0x000000316a5a0000,0x000000316a880000)]
+  0x000001e3fa2dcde0 JavaThread "Sweeper thread" daemon [_thread_blocked, id=8872, stack(0x000000316a880000,0x000000316ab60000)]
+  0x000001e3fa2dd2f0 JavaThread "Notification Thread" daemon [_thread_blocked, id=11692, stack(0x000000316ab60000,0x000000316ae40000)]
+  0x000001e3fa2de220 JavaThread "Common-Cleaner" daemon [_thread_blocked, id=16012, stack(0x000000316b120000,0x000000316b400000)]
+=>0x000001e3fa2e14c0 JavaThread "Python Reference Queue" daemon [_thread_in_native, id=19612, stack(0x000000316b400000,0x000000316b6e0000)]
+  0x000001e3fa423d60 JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=4144, stack(0x000000316c540000,0x000000316c820000)]
+  0x000001e3fa425d40 JavaThread "C2 CompilerThread2" daemon [_thread_in_native, id=12252, stack(0x000000316c820000,0x000000316cb00000)]
+
+Other Threads:
+  0x000001e3fa286520 VMThread "VM Thread" [stack: 0x0000003168ea0000,0x0000003169180000] [id=14312]
+  0x000001e3fa259880 WatcherThread [stack: 0x000000316ae40000,0x000000316b120000] [id=13384]
+  0x000001e38035dfc0 GCTaskThread "GC Thread#0" [stack: 0x0000003162e20000,0x0000003163100000] [id=5264]
+  0x000001e38035da40 GCTaskThread "GC Thread#1" [stack: 0x000000316b6e0000,0x000000316b9c0000] [id=11736]
+  0x000001e380357480 GCTaskThread "GC Thread#2" [stack: 0x000000316b9c0000,0x000000316bca0000] [id=18500]
+  0x000001e38035e540 GCTaskThread "GC Thread#3" [stack: 0x000000316bca0000,0x000000316bf80000] [id=1888]
+  0x000001e380359580 GCTaskThread "GC Thread#4" [stack: 0x000000316bf80000,0x000000316c260000] [id=19620]
+  0x000001e380358500 GCTaskThread "GC Thread#5" [stack: 0x000000316c260000,0x000000316c540000] [id=868]
+  0x000001e3f9d94ee0 ConcurrentGCThread "G1 Main Marker" [stack: 0x00000031674c0000,0x00000031677a0000] [id=16076]
+  0x000001e38035e280 ConcurrentGCThread "G1 Conc#0" [stack: 0x0000003168600000,0x00000031688e0000] [id=15904]
+  0x000001e3f9f2c560 ConcurrentGCThread "G1 Refine#0" [stack: 0x00000031688e0000,0x0000003168bc0000] [id=4108]
+  0x000001e3fa0189d0 ConcurrentGCThread "G1 Service" [stack: 0x0000003168bc0000,0x0000003168ea0000] [id=5228]
+
+Threads with active compile tasks:
+C2 CompilerThread0      797  903       4       jdk.internal.jimage.ImageReader$SharedImageReader::lambda$handleModulesSubTree$1 (43 bytes)
+C2 CompilerThread1      797 1166       4       java.io.ObjectInputStream$PeekInputStream::readFully (48 bytes)
+C2 CompilerThread2      797  907       4       jdk.internal.jimage.ImageReader$Resource::create (17 bytes)
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x00000000c0000000, size: 1024 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x000001e400000000-0x000001e400bd0000-0x000001e400bd0000), size 12386304, SharedBaseAddress: 0x000001e400000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x000001e401000000-0x000001e441000000, reserved size: 1073741824
+Narrow klass base: 0x000001e400000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+
+GC Precious Log:
+ CPUs: 8 total, 8 available
+ Memory: 16322M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 256M
+ Heap Max Capacity: 1G
+ Pre-touch: Disabled
+ Parallel Workers: 8
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 8
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total 141312K, used 13116K [0x00000000c0000000, 0x0000000100000000)
+  region size 1024K, 9 young (9216K), 1 survivors (1024K)
+ Metaspace       used 3363K, committed 3584K, reserved 1114112K
+  class space    used 313K, committed 384K, reserved 1048576K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, OA=open archive, CA=closed archive, TAMS=top-at-mark-start (previous, next)
+|   0|0x00000000c0000000, 0x00000000c00401e0, 0x00000000c0100000| 25%| O|  |TAMS 0x00000000c0000000, 0x00000000c0000000| Untracked 
+|   1|0x00000000c0100000, 0x00000000c0112f30, 0x00000000c0200000|  7%| O|  |TAMS 0x00000000c0100000, 0x00000000c0100000| Untracked 
+|   2|0x00000000c0200000, 0x00000000c026d9a8, 0x00000000c0300000| 42%| O|  |TAMS 0x00000000c0200000, 0x00000000c0200000| Untracked 
+|   3|0x00000000c0300000, 0x00000000c0376690, 0x00000000c0400000| 46%| O|  |TAMS 0x00000000c0300000, 0x00000000c0300000| Untracked 
+|   4|0x00000000c0400000, 0x00000000c0500000, 0x00000000c0500000|100%| O|  |TAMS 0x00000000c0400000, 0x00000000c0400000| Untracked 
+|   5|0x00000000c0500000, 0x00000000c0600000, 0x00000000c0600000|100%| O|  |TAMS 0x00000000c0500000, 0x00000000c0500000| Untracked 
+|   6|0x00000000c0600000, 0x00000000c0700000, 0x00000000c0700000|100%| O|  |TAMS 0x00000000c0600000, 0x00000000c0600000| Untracked 
+|   7|0x00000000c0700000, 0x00000000c0771c00, 0x00000000c0800000| 44%| O|  |TAMS 0x00000000c0700000, 0x00000000c0700000| Untracked 
+|   8|0x00000000c0800000, 0x00000000c0800000, 0x00000000c0900000|  0%| F|  |TAMS 0x00000000c0800000, 0x00000000c0800000| Untracked 
+|   9|0x00000000c0900000, 0x00000000c0900000, 0x00000000c0a00000|  0%| F|  |TAMS 0x00000000c0900000, 0x00000000c0900000| Untracked 
+|  10|0x00000000c0a00000, 0x00000000c0a00000, 0x00000000c0b00000|  0%| F|  |TAMS 0x00000000c0a00000, 0x00000000c0a00000| Untracked 
+|  11|0x00000000c0b00000, 0x00000000c0baf020, 0x00000000c0c00000| 68%| S|CS|TAMS 0x00000000c0b00000, 0x00000000c0b00000| Complete 
+|  12|0x00000000c0c00000, 0x00000000c0c00000, 0x00000000c0d00000|  0%| F|  |TAMS 0x00000000c0c00000, 0x00000000c0c00000| Untracked 
+|  13|0x00000000c0d00000, 0x00000000c0d00000, 0x00000000c0e00000|  0%| F|  |TAMS 0x00000000c0d00000, 0x00000000c0d00000| Untracked 
+|  14|0x00000000c0e00000, 0x00000000c0e00000, 0x00000000c0f00000|  0%| F|  |TAMS 0x00000000c0e00000, 0x00000000c0e00000| Untracked 
+|  15|0x00000000c0f00000, 0x00000000c0f00000, 0x00000000c1000000|  0%| F|  |TAMS 0x00000000c0f00000, 0x00000000c0f00000| Untracked 
+|  16|0x00000000c1000000, 0x00000000c1000000, 0x00000000c1100000|  0%| F|  |TAMS 0x00000000c1000000, 0x00000000c1000000| Untracked 
+|  17|0x00000000c1100000, 0x00000000c1100000, 0x00000000c1200000|  0%| F|  |TAMS 0x00000000c1100000, 0x00000000c1100000| Untracked 
+|  18|0x00000000c1200000, 0x00000000c1200000, 0x00000000c1300000|  0%| F|  |TAMS 0x00000000c1200000, 0x00000000c1200000| Untracked 
+|  19|0x00000000c1300000, 0x00000000c1300000, 0x00000000c1400000|  0%| F|  |TAMS 0x00000000c1300000, 0x00000000c1300000| Untracked 
+|  20|0x00000000c1400000, 0x00000000c1400000, 0x00000000c1500000|  0%| F|  |TAMS 0x00000000c1400000, 0x00000000c1400000| Untracked 
+|  21|0x00000000c1500000, 0x00000000c1500000, 0x00000000c1600000|  0%| F|  |TAMS 0x00000000c1500000, 0x00000000c1500000| Untracked 
+|  22|0x00000000c1600000, 0x00000000c1600000, 0x00000000c1700000|  0%| F|  |TAMS 0x00000000c1600000, 0x00000000c1600000| Untracked 
+|  23|0x00000000c1700000, 0x00000000c1700000, 0x00000000c1800000|  0%| F|  |TAMS 0x00000000c1700000, 0x00000000c1700000| Untracked 
+|  24|0x00000000c1800000, 0x00000000c1800000, 0x00000000c1900000|  0%| F|  |TAMS 0x00000000c1800000, 0x00000000c1800000| Untracked 
+|  25|0x00000000c1900000, 0x00000000c1900000, 0x00000000c1a00000|  0%| F|  |TAMS 0x00000000c1900000, 0x00000000c1900000| Untracked 
+|  26|0x00000000c1a00000, 0x00000000c1a00000, 0x00000000c1b00000|  0%| F|  |TAMS 0x00000000c1a00000, 0x00000000c1a00000| Untracked 
+|  27|0x00000000c1b00000, 0x00000000c1b00000, 0x00000000c1c00000|  0%| F|  |TAMS 0x00000000c1b00000, 0x00000000c1b00000| Untracked 
+|  28|0x00000000c1c00000, 0x00000000c1c00000, 0x00000000c1d00000|  0%| F|  |TAMS 0x00000000c1c00000, 0x00000000c1c00000| Untracked 
+|  29|0x00000000c1d00000, 0x00000000c1d00000, 0x00000000c1e00000|  0%| F|  |TAMS 0x00000000c1d00000, 0x00000000c1d00000| Untracked 
+|  30|0x00000000c1e00000, 0x00000000c1e00000, 0x00000000c1f00000|  0%| F|  |TAMS 0x00000000c1e00000, 0x00000000c1e00000| Untracked 
+|  31|0x00000000c1f00000, 0x00000000c1f00000, 0x00000000c2000000|  0%| F|  |TAMS 0x00000000c1f00000, 0x00000000c1f00000| Untracked 
+|  32|0x00000000c2000000, 0x00000000c2000000, 0x00000000c2100000|  0%| F|  |TAMS 0x00000000c2000000, 0x00000000c2000000| Untracked 
+|  33|0x00000000c2100000, 0x00000000c2100000, 0x00000000c2200000|  0%| F|  |TAMS 0x00000000c2100000, 0x00000000c2100000| Untracked 
+|  34|0x00000000c2200000, 0x00000000c2200000, 0x00000000c2300000|  0%| F|  |TAMS 0x00000000c2200000, 0x00000000c2200000| Untracked 
+|  35|0x00000000c2300000, 0x00000000c2300000, 0x00000000c2400000|  0%| F|  |TAMS 0x00000000c2300000, 0x00000000c2300000| Untracked 
+|  36|0x00000000c2400000, 0x00000000c2400000, 0x00000000c2500000|  0%| F|  |TAMS 0x00000000c2400000, 0x00000000c2400000| Untracked 
+|  37|0x00000000c2500000, 0x00000000c2500000, 0x00000000c2600000|  0%| F|  |TAMS 0x00000000c2500000, 0x00000000c2500000| Untracked 
+|  38|0x00000000c2600000, 0x00000000c2600000, 0x00000000c2700000|  0%| F|  |TAMS 0x00000000c2600000, 0x00000000c2600000| Untracked 
+|  39|0x00000000c2700000, 0x00000000c2700000, 0x00000000c2800000|  0%| F|  |TAMS 0x00000000c2700000, 0x00000000c2700000| Untracked 
+|  40|0x00000000c2800000, 0x00000000c2800000, 0x00000000c2900000|  0%| F|  |TAMS 0x00000000c2800000, 0x00000000c2800000| Untracked 
+|  41|0x00000000c2900000, 0x00000000c2900000, 0x00000000c2a00000|  0%| F|  |TAMS 0x00000000c2900000, 0x00000000c2900000| Untracked 
+|  42|0x00000000c2a00000, 0x00000000c2a00000, 0x00000000c2b00000|  0%| F|  |TAMS 0x00000000c2a00000, 0x00000000c2a00000| Untracked 
+|  43|0x00000000c2b00000, 0x00000000c2b00000, 0x00000000c2c00000|  0%| F|  |TAMS 0x00000000c2b00000, 0x00000000c2b00000| Untracked 
+|  44|0x00000000c2c00000, 0x00000000c2c00000, 0x00000000c2d00000|  0%| F|  |TAMS 0x00000000c2c00000, 0x00000000c2c00000| Untracked 
+|  45|0x00000000c2d00000, 0x00000000c2d00000, 0x00000000c2e00000|  0%| F|  |TAMS 0x00000000c2d00000, 0x00000000c2d00000| Untracked 
+|  46|0x00000000c2e00000, 0x00000000c2e00000, 0x00000000c2f00000|  0%| F|  |TAMS 0x00000000c2e00000, 0x00000000c2e00000| Untracked 
+|  47|0x00000000c2f00000, 0x00000000c2f00000, 0x00000000c3000000|  0%| F|  |TAMS 0x00000000c2f00000, 0x00000000c2f00000| Untracked 
+|  48|0x00000000c3000000, 0x00000000c3000000, 0x00000000c3100000|  0%| F|  |TAMS 0x00000000c3000000, 0x00000000c3000000| Untracked 
+|  49|0x00000000c3100000, 0x00000000c3100000, 0x00000000c3200000|  0%| F|  |TAMS 0x00000000c3100000, 0x00000000c3100000| Untracked 
+|  50|0x00000000c3200000, 0x00000000c3200000, 0x00000000c3300000|  0%| F|  |TAMS 0x00000000c3200000, 0x00000000c3200000| Untracked 
+|  51|0x00000000c3300000, 0x00000000c3300000, 0x00000000c3400000|  0%| F|  |TAMS 0x00000000c3300000, 0x00000000c3300000| Untracked 
+|  52|0x00000000c3400000, 0x00000000c3400000, 0x00000000c3500000|  0%| F|  |TAMS 0x00000000c3400000, 0x00000000c3400000| Untracked 
+|  53|0x00000000c3500000, 0x00000000c3500000, 0x00000000c3600000|  0%| F|  |TAMS 0x00000000c3500000, 0x00000000c3500000| Untracked 
+|  54|0x00000000c3600000, 0x00000000c3600000, 0x00000000c3700000|  0%| F|  |TAMS 0x00000000c3600000, 0x00000000c3600000| Untracked 
+|  55|0x00000000c3700000, 0x00000000c3700000, 0x00000000c3800000|  0%| F|  |TAMS 0x00000000c3700000, 0x00000000c3700000| Untracked 
+|  56|0x00000000c3800000, 0x00000000c3800000, 0x00000000c3900000|  0%| F|  |TAMS 0x00000000c3800000, 0x00000000c3800000| Untracked 
+|  57|0x00000000c3900000, 0x00000000c3900000, 0x00000000c3a00000|  0%| F|  |TAMS 0x00000000c3900000, 0x00000000c3900000| Untracked 
+|  58|0x00000000c3a00000, 0x00000000c3a00000, 0x00000000c3b00000|  0%| F|  |TAMS 0x00000000c3a00000, 0x00000000c3a00000| Untracked 
+|  59|0x00000000c3b00000, 0x00000000c3b00000, 0x00000000c3c00000|  0%| F|  |TAMS 0x00000000c3b00000, 0x00000000c3b00000| Untracked 
+|  60|0x00000000c3c00000, 0x00000000c3c00000, 0x00000000c3d00000|  0%| F|  |TAMS 0x00000000c3c00000, 0x00000000c3c00000| Untracked 
+|  61|0x00000000c3d00000, 0x00000000c3d00000, 0x00000000c3e00000|  0%| F|  |TAMS 0x00000000c3d00000, 0x00000000c3d00000| Untracked 
+|  62|0x00000000c3e00000, 0x00000000c3e00000, 0x00000000c3f00000|  0%| F|  |TAMS 0x00000000c3e00000, 0x00000000c3e00000| Untracked 
+|  63|0x00000000c3f00000, 0x00000000c3f00000, 0x00000000c4000000|  0%| F|  |TAMS 0x00000000c3f00000, 0x00000000c3f00000| Untracked 
+|  64|0x00000000c4000000, 0x00000000c4000000, 0x00000000c4100000|  0%| F|  |TAMS 0x00000000c4000000, 0x00000000c4000000| Untracked 
+|  65|0x00000000c4100000, 0x00000000c4123ba8, 0x00000000c4200000| 13%| O|  |TAMS 0x00000000c4100000, 0x00000000c4100000| Untracked 
+|  66|0x00000000c4200000, 0x00000000c4200000, 0x00000000c4300000|  0%| F|  |TAMS 0x00000000c4200000, 0x00000000c4200000| Untracked 
+|  67|0x00000000c4300000, 0x00000000c4353738, 0x00000000c4400000| 32%| O|  |TAMS 0x00000000c4300000, 0x00000000c4300000| Untracked 
+|  68|0x00000000c4400000, 0x00000000c4400000, 0x00000000c4500000|  0%| F|  |TAMS 0x00000000c4400000, 0x00000000c4400000| Untracked 
+|  69|0x00000000c4500000, 0x00000000c4500000, 0x00000000c4600000|  0%| F|  |TAMS 0x00000000c4500000, 0x00000000c4500000| Untracked 
+|  70|0x00000000c4600000, 0x00000000c4600000, 0x00000000c4700000|  0%| F|  |TAMS 0x00000000c4600000, 0x00000000c4600000| Untracked 
+|  71|0x00000000c4700000, 0x00000000c4700000, 0x00000000c4800000|  0%| F|  |TAMS 0x00000000c4700000, 0x00000000c4700000| Untracked 
+|  72|0x00000000c4800000, 0x00000000c4800000, 0x00000000c4900000|  0%| F|  |TAMS 0x00000000c4800000, 0x00000000c4800000| Untracked 
+|  73|0x00000000c4900000, 0x00000000c4900000, 0x00000000c4a00000|  0%| F|  |TAMS 0x00000000c4900000, 0x00000000c4900000| Untracked 
+|  74|0x00000000c4a00000, 0x00000000c4a00000, 0x00000000c4b00000|  0%| F|  |TAMS 0x00000000c4a00000, 0x00000000c4a00000| Untracked 
+|  75|0x00000000c4b00000, 0x00000000c4b00000, 0x00000000c4c00000|  0%| F|  |TAMS 0x00000000c4b00000, 0x00000000c4b00000| Untracked 
+|  76|0x00000000c4c00000, 0x00000000c4c00000, 0x00000000c4d00000|  0%| F|  |TAMS 0x00000000c4c00000, 0x00000000c4c00000| Untracked 
+|  77|0x00000000c4d00000, 0x00000000c4d00000, 0x00000000c4e00000|  0%| F|  |TAMS 0x00000000c4d00000, 0x00000000c4d00000| Untracked 
+|  78|0x00000000c4e00000, 0x00000000c4e00000, 0x00000000c4f00000|  0%| F|  |TAMS 0x00000000c4e00000, 0x00000000c4e00000| Untracked 
+|  79|0x00000000c4f00000, 0x00000000c4f00000, 0x00000000c5000000|  0%| F|  |TAMS 0x00000000c4f00000, 0x00000000c4f00000| Untracked 
+|  80|0x00000000c5000000, 0x00000000c5000000, 0x00000000c5100000|  0%| F|  |TAMS 0x00000000c5000000, 0x00000000c5000000| Untracked 
+|  81|0x00000000c5100000, 0x00000000c5100000, 0x00000000c5200000|  0%| F|  |TAMS 0x00000000c5100000, 0x00000000c5100000| Untracked 
+|  82|0x00000000c5200000, 0x00000000c5200000, 0x00000000c5300000|  0%| F|  |TAMS 0x00000000c5200000, 0x00000000c5200000| Untracked 
+|  83|0x00000000c5300000, 0x00000000c5300000, 0x00000000c5400000|  0%| F|  |TAMS 0x00000000c5300000, 0x00000000c5300000| Untracked 
+|  84|0x00000000c5400000, 0x00000000c5400000, 0x00000000c5500000|  0%| F|  |TAMS 0x00000000c5400000, 0x00000000c5400000| Untracked 
+|  85|0x00000000c5500000, 0x00000000c5500000, 0x00000000c5600000|  0%| F|  |TAMS 0x00000000c5500000, 0x00000000c5500000| Untracked 
+|  86|0x00000000c5600000, 0x00000000c5600000, 0x00000000c5700000|  0%| F|  |TAMS 0x00000000c5600000, 0x00000000c5600000| Untracked 
+|  87|0x00000000c5700000, 0x00000000c5700000, 0x00000000c5800000|  0%| F|  |TAMS 0x00000000c5700000, 0x00000000c5700000| Untracked 
+|  88|0x00000000c5800000, 0x00000000c5800000, 0x00000000c5900000|  0%| F|  |TAMS 0x00000000c5800000, 0x00000000c5800000| Untracked 
+|  89|0x00000000c5900000, 0x00000000c5900000, 0x00000000c5a00000|  0%| F|  |TAMS 0x00000000c5900000, 0x00000000c5900000| Untracked 
+|  90|0x00000000c5a00000, 0x00000000c5a00000, 0x00000000c5b00000|  0%| F|  |TAMS 0x00000000c5a00000, 0x00000000c5a00000| Untracked 
+|  91|0x00000000c5b00000, 0x00000000c5b00000, 0x00000000c5c00000|  0%| F|  |TAMS 0x00000000c5b00000, 0x00000000c5b00000| Untracked 
+|  92|0x00000000c5c00000, 0x00000000c5c00000, 0x00000000c5d00000|  0%| F|  |TAMS 0x00000000c5c00000, 0x00000000c5c00000| Untracked 
+|  93|0x00000000c5d00000, 0x00000000c5d00000, 0x00000000c5e00000|  0%| F|  |TAMS 0x00000000c5d00000, 0x00000000c5d00000| Untracked 
+|  94|0x00000000c5e00000, 0x00000000c5e00000, 0x00000000c5f00000|  0%| F|  |TAMS 0x00000000c5e00000, 0x00000000c5e00000| Untracked 
+|  95|0x00000000c5f00000, 0x00000000c5f00000, 0x00000000c6000000|  0%| F|  |TAMS 0x00000000c5f00000, 0x00000000c5f00000| Untracked 
+|  96|0x00000000c6000000, 0x00000000c6000000, 0x00000000c6100000|  0%| F|  |TAMS 0x00000000c6000000, 0x00000000c6000000| Untracked 
+|  97|0x00000000c6100000, 0x00000000c6100000, 0x00000000c6200000|  0%| F|  |TAMS 0x00000000c6100000, 0x00000000c6100000| Untracked 
+|  98|0x00000000c6200000, 0x00000000c6200000, 0x00000000c6300000|  0%| F|  |TAMS 0x00000000c6200000, 0x00000000c6200000| Untracked 
+|  99|0x00000000c6300000, 0x00000000c6300000, 0x00000000c6400000|  0%| F|  |TAMS 0x00000000c6300000, 0x00000000c6300000| Untracked 
+| 100|0x00000000c6400000, 0x00000000c6400000, 0x00000000c6500000|  0%| F|  |TAMS 0x00000000c6400000, 0x00000000c6400000| Untracked 
+| 101|0x00000000c6500000, 0x00000000c6500000, 0x00000000c6600000|  0%| F|  |TAMS 0x00000000c6500000, 0x00000000c6500000| Untracked 
+| 102|0x00000000c6600000, 0x00000000c6600000, 0x00000000c6700000|  0%| F|  |TAMS 0x00000000c6600000, 0x00000000c6600000| Untracked 
+| 103|0x00000000c6700000, 0x00000000c6700000, 0x00000000c6800000|  0%| F|  |TAMS 0x00000000c6700000, 0x00000000c6700000| Untracked 
+| 104|0x00000000c6800000, 0x00000000c6800000, 0x00000000c6900000|  0%| F|  |TAMS 0x00000000c6800000, 0x00000000c6800000| Untracked 
+| 105|0x00000000c6900000, 0x00000000c6900000, 0x00000000c6a00000|  0%| F|  |TAMS 0x00000000c6900000, 0x00000000c6900000| Untracked 
+| 106|0x00000000c6a00000, 0x00000000c6a00000, 0x00000000c6b00000|  0%| F|  |TAMS 0x00000000c6a00000, 0x00000000c6a00000| Untracked 
+| 107|0x00000000c6b00000, 0x00000000c6b00000, 0x00000000c6c00000|  0%| F|  |TAMS 0x00000000c6b00000, 0x00000000c6b00000| Untracked 
+| 108|0x00000000c6c00000, 0x00000000c6c00000, 0x00000000c6d00000|  0%| F|  |TAMS 0x00000000c6c00000, 0x00000000c6c00000| Untracked 
+| 109|0x00000000c6d00000, 0x00000000c6d00000, 0x00000000c6e00000|  0%| F|  |TAMS 0x00000000c6d00000, 0x00000000c6d00000| Untracked 
+| 110|0x00000000c6e00000, 0x00000000c6e00000, 0x00000000c6f00000|  0%| F|  |TAMS 0x00000000c6e00000, 0x00000000c6e00000| Untracked 
+| 111|0x00000000c6f00000, 0x00000000c6f00000, 0x00000000c7000000|  0%| F|  |TAMS 0x00000000c6f00000, 0x00000000c6f00000| Untracked 
+| 112|0x00000000c7000000, 0x00000000c7000000, 0x00000000c7100000|  0%| F|  |TAMS 0x00000000c7000000, 0x00000000c7000000| Untracked 
+| 113|0x00000000c7100000, 0x00000000c7100000, 0x00000000c7200000|  0%| F|  |TAMS 0x00000000c7100000, 0x00000000c7100000| Untracked 
+| 114|0x00000000c7200000, 0x00000000c7200000, 0x00000000c7300000|  0%| F|  |TAMS 0x00000000c7200000, 0x00000000c7200000| Untracked 
+| 115|0x00000000c7300000, 0x00000000c7300000, 0x00000000c7400000|  0%| F|  |TAMS 0x00000000c7300000, 0x00000000c7300000| Untracked 
+| 116|0x00000000c7400000, 0x00000000c7400000, 0x00000000c7500000|  0%| F|  |TAMS 0x00000000c7400000, 0x00000000c7400000| Untracked 
+| 117|0x00000000c7500000, 0x00000000c7500000, 0x00000000c7600000|  0%| F|  |TAMS 0x00000000c7500000, 0x00000000c7500000| Untracked 
+| 118|0x00000000c7600000, 0x00000000c7600000, 0x00000000c7700000|  0%| F|  |TAMS 0x00000000c7600000, 0x00000000c7600000| Untracked 
+| 119|0x00000000c7700000, 0x00000000c7700000, 0x00000000c7800000|  0%| F|  |TAMS 0x00000000c7700000, 0x00000000c7700000| Untracked 
+| 120|0x00000000c7800000, 0x00000000c7800000, 0x00000000c7900000|  0%| F|  |TAMS 0x00000000c7800000, 0x00000000c7800000| Untracked 
+| 121|0x00000000c7900000, 0x00000000c7900000, 0x00000000c7a00000|  0%| F|  |TAMS 0x00000000c7900000, 0x00000000c7900000| Untracked 
+| 122|0x00000000c7a00000, 0x00000000c7a00000, 0x00000000c7b00000|  0%| F|  |TAMS 0x00000000c7a00000, 0x00000000c7a00000| Untracked 
+| 123|0x00000000c7b00000, 0x00000000c7b00000, 0x00000000c7c00000|  0%| F|  |TAMS 0x00000000c7b00000, 0x00000000c7b00000| Untracked 
+| 124|0x00000000c7c00000, 0x00000000c7c00000, 0x00000000c7d00000|  0%| F|  |TAMS 0x00000000c7c00000, 0x00000000c7c00000| Untracked 
+| 125|0x00000000c7d00000, 0x00000000c7d00000, 0x00000000c7e00000|  0%| F|  |TAMS 0x00000000c7d00000, 0x00000000c7d00000| Untracked 
+| 126|0x00000000c7e00000, 0x00000000c7e00000, 0x00000000c7f00000|  0%| F|  |TAMS 0x00000000c7e00000, 0x00000000c7e00000| Untracked 
+| 127|0x00000000c7f00000, 0x00000000c7f00000, 0x00000000c8000000|  0%| F|  |TAMS 0x00000000c7f00000, 0x00000000c7f00000| Untracked 
+| 128|0x00000000c8000000, 0x00000000c8000000, 0x00000000c8100000|  0%| F|  |TAMS 0x00000000c8000000, 0x00000000c8000000| Untracked 
+| 129|0x00000000c8100000, 0x00000000c8180800, 0x00000000c8200000| 50%| E|  |TAMS 0x00000000c8100000, 0x00000000c8100000| Complete 
+| 130|0x00000000c8200000, 0x00000000c8300000, 0x00000000c8300000|100%| E|CS|TAMS 0x00000000c8200000, 0x00000000c8200000| Complete 
+| 131|0x00000000c8300000, 0x00000000c8400000, 0x00000000c8400000|100%| E|CS|TAMS 0x00000000c8300000, 0x00000000c8300000| Complete 
+| 132|0x00000000c8400000, 0x00000000c8500000, 0x00000000c8500000|100%| E|CS|TAMS 0x00000000c8400000, 0x00000000c8400000| Complete 
+| 133|0x00000000c8500000, 0x00000000c8600000, 0x00000000c8600000|100%| E|CS|TAMS 0x00000000c8500000, 0x00000000c8500000| Complete 
+| 134|0x00000000c8600000, 0x00000000c8700000, 0x00000000c8700000|100%| E|CS|TAMS 0x00000000c8600000, 0x00000000c8600000| Complete 
+| 135|0x00000000c8700000, 0x00000000c8800000, 0x00000000c8800000|100%| E|CS|TAMS 0x00000000c8700000, 0x00000000c8700000| Complete 
+| 136|0x00000000c8800000, 0x00000000c8900000, 0x00000000c8900000|100%| E|CS|TAMS 0x00000000c8800000, 0x00000000c8800000| Complete 
+| 137|0x00000000c8900000, 0x00000000c8a00000, 0x00000000c8a00000|100%| E|CS|TAMS 0x00000000c8900000, 0x00000000c8900000| Complete 
+
+Card table byte_map: [0x000001e39a630000,0x000001e39a830000] _byte_map_base: 0x000001e39a030000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x000001e3fa1d1740, (CMBitMap*) 0x000001e3fa1d1700
+ Prev Bits: [0x000001e39ba30000, 0x000001e39ca30000)
+ Next Bits: [0x000001e39aa30000, 0x000001e39ba30000)
+
+Polling page: 0x000001e3815f0000
+
+Metaspace:
+
+Usage:
+  Non-class:      2.98 MB used.
+      Class:    313.82 KB used.
+       Both:      3.28 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       3.12 MB (  5%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,     384.00 KB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       3.50 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  11.44 MB
+       Class:  15.65 MB
+        Both:  27.09 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: on
+MetaspaceReclaimPolicy: balanced
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - new_chunks_are_fully_committed: 0.
+ - uncommit_free_chunks: 1.
+ - use_allocation_guard: 0.
+ - handle_deallocations: 1.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 78.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 56.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 122.
+num_chunk_merges: 0.
+num_chunk_splits: 77.
+num_chunks_enlarged: 45.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120000Kb used=404Kb max_used=404Kb free=119596Kb
+ bounds [0x000001e3929b0000, 0x000001e392c20000, 0x000001e399ee0000]
+CodeHeap 'profiled nmethods': size=120000Kb used=2004Kb max_used=2004Kb free=117995Kb
+ bounds [0x000001e38aee0000, 0x000001e38b150000, 0x000001e392410000]
+CodeHeap 'non-nmethods': size=5760Kb used=1142Kb max_used=1188Kb free=4617Kb
+ bounds [0x000001e392410000, 0x000001e392680000, 0x000001e3929b0000]
+ total_blobs=1577 nmethods=1153 adapters=336
+ compilation: enabled
+              stopped_count=0, restarted_count=0
+ full_count=0
+
+Compilation events (20 events):
+Event: 0.591 Thread 0x000001e3fa423810 nmethod 606 0x000001e38afbbf10 code [0x000001e38afbc0a0, 0x000001e38afbc198]
+Event: 0.591 Thread 0x000001e3fa423810  607       3       java.util.LinkedList$ListItr::remove (84 bytes)
+Event: 0.591 Thread 0x000001e3fa423810 nmethod 607 0x000001e38afbc210 code [0x000001e38afbc400, 0x000001e38afbc828]
+Event: 0.591 Thread 0x000001e3fa423810  608       3       java.util.TreeMap$PrivateEntryIterator::hasNext (13 bytes)
+Event: 0.591 Thread 0x000001e3fa423810 nmethod 608 0x000001e38afbca10 code [0x000001e38afbcba0, 0x000001e38afbcd18]
+Event: 0.592 Thread 0x000001e3fa423810  610       3       java.lang.invoke.DirectMethodHandle::allocateInstance (16 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 610 0x000001e38afbcd90 code [0x000001e38afbcf40, 0x000001e38afbd168]
+Event: 0.592 Thread 0x000001e3fa423810  611       3       java.lang.invoke.DirectMethodHandle::constructorMethod (10 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 611 0x000001e38afbd290 code [0x000001e38afbd420, 0x000001e38afbd618]
+Event: 0.592 Thread 0x000001e3fa423810  612       3       java.util.Collections$EmptyMap::values (4 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 612 0x000001e38afbd710 code [0x000001e38afbd8a0, 0x000001e38afbda18]
+Event: 0.592 Thread 0x000001e3fa423810  613       3       java.util.Collections$EmptySet::toArray (11 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 613 0x000001e38afbdb10 code [0x000001e38afbdcc0, 0x000001e38afbdfb8]
+Event: 0.592 Thread 0x000001e3fa423810  615       3       java.util.stream.StreamOpFlag::isKnown (19 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 615 0x000001e38afbe090 code [0x000001e38afbe220, 0x000001e38afbe398]
+Event: 0.592 Thread 0x000001e3fa423810  616       3       java.util.Arrays::stream (8 bytes)
+Event: 0.592 Thread 0x000001e3fa423810 nmethod 616 0x000001e38afbe410 code [0x000001e38afbe5c0, 0x000001e38afbe7d8]
+Event: 0.592 Thread 0x000001e3fa423810  621       3       org.jpype.manager.MethodResolution::isMoreSpecificThan (65 bytes)
+Event: 0.593 Thread 0x000001e3fa423810 nmethod 621 0x000001e38afbe910 code [0x000001e38afbeb40, 0x000001e38afbf3d8]
+Event: 0.593 Thread 0x000001e3fa423810  622       3       org.jpype.manager.MethodResolution::isMoreSpecificThan (519 bytes)
+
+GC Heap History (2 events):
+Event: 0.530 GC heap before
+{Heap before GC invocations=0 (full 0):
+ garbage-first heap   total 262144K, used 4096K [0x00000000c0000000, 0x0000000100000000)
+  region size 1024K, 6 young (6144K), 0 survivors (0K)
+ Metaspace       used 1722K, committed 1920K, reserved 1114112K
+  class space    used 159K, committed 256K, reserved 1048576K
+}
+Event: 0.533 GC heap after
+{Heap after GC invocations=1 (full 1):
+ garbage-first heap   total 20480K, used 1721K [0x00000000c0000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 1722K, committed 1920K, reserved 1114112K
+  class space    used 159K, committed 256K, reserved 1048576K
+}
+
+Deoptimization events (8 events):
+Event: 0.468 Thread 0x000001e3fa2e0080 DEOPT PACKING pc=0x000001e38aef4fe7 sp=0x0000003161cdc410
+Event: 0.468 Thread 0x000001e3fa2e0080 DEOPT UNPACKING pc=0x000001e392462b43 sp=0x0000003161cdb830 mode 0
+Event: 0.476 Thread 0x000001e3fa2e0080 DEOPT PACKING pc=0x000001e38aee4ed1 sp=0x0000003161cdca70
+Event: 0.476 Thread 0x000001e3fa2e0080 DEOPT UNPACKING pc=0x000001e392462b43 sp=0x0000003161cdbee8 mode 0
+Event: 0.501 Thread 0x000001e3fa2e0080 Uncommon trap: trap_request=0xffffff6e fr.pc=0x000001e3929d0400 relative=0x0000000000000460
+Event: 0.501 Thread 0x000001e3fa2e0080 Uncommon trap: reason=loop_limit_check action=maybe_recompile pc=0x000001e3929d0400 method=java.lang.StringLatin1.indexOf([BI[BII)I @ 37 c2
+Event: 0.501 Thread 0x000001e3fa2e0080 DEOPT PACKING pc=0x000001e3929d0400 sp=0x0000003161cdbd80
+Event: 0.501 Thread 0x000001e3fa2e0080 DEOPT UNPACKING pc=0x000001e3924623a3 sp=0x0000003161cdbce0 mode 2
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 0.445 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc14d00}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object)'> (0x00000000cfc14d00) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.447 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc1b820}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, int)'> (0x00000000cfc1b820) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.451 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc26e58}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000cfc26e58) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.453 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc3c9b8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, int)'> (0x00000000cfc3c9b8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.453 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc48578}: 'void java.lang.invoke.DelegatingMethodHandle$Holder.delegate(java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x00000000cfc48578) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.457 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfc71ce8}: 'java.lang.Object java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000cfc71ce8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.478 Thread 0x000001e3fa2e0080 Exception <a 'sun/nio/fs/WindowsException'{0x00000000cfcf96f8}> (0x00000000cfcf96f8) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 0.479 Thread 0x000001e3fa2e0080 Exception <a 'sun/nio/fs/WindowsException'{0x00000000cfcfa008}> (0x00000000cfcfa008) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 0.503 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/NoSuchMethodError'{0x00000000cfbabc58}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object)'> (0x00000000cfbabc58) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.504 Thread 0x000001e3fa2e0080 Exception <a 'java/lang/IncompatibleClassChangeError'{0x00000000cfbaf248}: Found class java.lang.Object, but interface was expected> (0x00000000cfbaf248) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 826]
+
+VM Operations (6 events):
+Event: 0.408 Executing VM operation: HandshakeAllThreads
+Event: 0.409 Executing VM operation: HandshakeAllThreads done
+Event: 0.475 Executing VM operation: HandshakeAllThreads
+Event: 0.475 Executing VM operation: HandshakeAllThreads done
+Event: 0.529 Executing VM operation: G1CollectFull
+Event: 0.534 Executing VM operation: G1CollectFull done
+
+Events (20 events):
+Event: 0.516 loading class jdk/internal/reflect/Label
+Event: 0.516 loading class jdk/internal/reflect/Label done
+Event: 0.516 loading class jdk/internal/reflect/Label$PatchInfo
+Event: 0.516 loading class jdk/internal/reflect/Label$PatchInfo done
+Event: 0.516 loading class jdk/internal/reflect/MethodAccessorGenerator$1
+Event: 0.516 loading class jdk/internal/reflect/MethodAccessorGenerator$1 done
+Event: 0.516 loading class jdk/internal/reflect/ClassDefiner
+Event: 0.516 loading class jdk/internal/reflect/ClassDefiner done
+Event: 0.516 loading class jdk/internal/reflect/ClassDefiner$1
+Event: 0.516 loading class jdk/internal/reflect/ClassDefiner$1 done
+Event: 0.516 loading class jdk/internal/reflect/BootstrapConstructorAccessorImpl
+Event: 0.517 loading class jdk/internal/reflect/BootstrapConstructorAccessorImpl done
+Event: 0.519 loading class java/lang/Deprecated
+Event: 0.519 loading class java/lang/Deprecated done
+Event: 0.520 loading class java/lang/annotation/Documented
+Event: 0.520 loading class java/lang/annotation/Documented done
+Event: 0.523 loading class java/nio/charset/CharacterCodingException
+Event: 0.523 loading class java/nio/charset/CharacterCodingException done
+Event: 0.589 loading class java/lang/Byte$ByteCache
+Event: 0.589 loading class java/lang/Byte$ByteCache done
+
+
+Dynamic libraries:
+0x00007ff779e00000 - 0x00007ff779e1a000 	c:\Python313\python.exe
+0x00007ff8f46b0000 - 0x00007ff8f48a8000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff8f2750000 - 0x00007ff8f2812000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff8f23d0000 - 0x00007ff8f26c7000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff8f1d40000 - 0x00007ff8f1e40000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff88bd10000 - 0x00007ff88c362000 	c:\Python313\python313.dll
+0x00007ff8f41e0000 - 0x00007ff8f424b000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff8f3b10000 - 0x00007ff8f3c36000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff8f2030000 - 0x00007ff8f2057000 	C:\WINDOWS\System32\bcrypt.dll
+0x00007ff8f2ef0000 - 0x00007ff8f2fa1000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff8f3c40000 - 0x00007ff8f3cde000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff8f45d0000 - 0x00007ff8f466f000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff8ccab0000 - 0x00007ff8ccace000 	c:\Python313\VCRUNTIME140.dll
+0x00007ff8ec590000 - 0x00007ff8ec59a000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff8f2060000 - 0x00007ff8f20e2000 	C:\WINDOWS\System32\bcryptprimitives.dll
+0x000001e3d56d0000 - 0x000001e3d56e0000 	c:\Python313\python3.DLL
+0x00007ff8ef260000 - 0x00007ff8ef26b000 	c:\Python313\DLLs\_wmi.pyd
+0x00007ff8f3ce0000 - 0x00007ff8f3dad000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ff8f21a0000 - 0x00007ff8f223d000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff8f37b0000 - 0x00007ff8f3b03000 	C:\WINDOWS\System32\combase.dll
+0x00007ff8ecb90000 - 0x00007ff8ecc84000 	C:\WINDOWS\SYSTEM32\PROPSYS.dll
+0x00007ff8ef250000 - 0x00007ff8ef25c000 	c:\Python313\VCRUNTIME140_1.dll
+0x00007ff8b66f0000 - 0x00007ff8b67ea000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\zmq\backend\cython\_zmq.pyd
+0x00007ff8f1160000 - 0x00007ff8f119b000 	C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+0x00007ff8f16c0000 - 0x00007ff8f16cc000 	C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL
+0x00007ff8be750000 - 0x00007ff8be766000 	c:\Python313\DLLs\_socket.pyd
+0x00007ff8d33e0000 - 0x00007ff8d33e9000 	c:\Python313\DLLs\select.pyd
+0x00007ff8e8600000 - 0x00007ff8e862d000 	c:\Python313\DLLs\_ssl.pyd
+0x00007ff8f2270000 - 0x00007ff8f23cd000 	C:\WINDOWS\System32\CRYPT32.dll
+0x00007ff88c850000 - 0x00007ff88cd53000 	c:\Python313\DLLs\libcrypto-3.dll
+0x00007ff8f3e40000 - 0x00007ff8f3fdd000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff8f2240000 - 0x00007ff8f2262000 	C:\WINDOWS\System32\win32u.dll
+0x00007ff8f2fb0000 - 0x00007ff8f2fdb000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff8d43c0000 - 0x00007ff8d4483000 	c:\Python313\DLLs\libssl-3.dll
+0x00007ff8f1ec0000 - 0x00007ff8f1fd9000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff8f4270000 - 0x00007ff8f429f000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff8eced0000 - 0x00007ff8ecee2000 	c:\Python313\DLLs\_asyncio.pyd
+0x00007ff8e9a60000 - 0x00007ff8e9a6e000 	c:\Python313\DLLs\_overlapped.pyd
+0x00007ff8f14d0000 - 0x00007ff8f153a000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ff8be4d0000 - 0x00007ff8be4e6000 	c:\Python313\DLLs\_bz2.pyd
+0x00007ff8b58b0000 - 0x00007ff8b58d7000 	c:\Python313\DLLs\_lzma.pyd
+0x00007ff8d3e50000 - 0x00007ff8d3e59000 	c:\Python313\DLLs\_queue.pyd
+0x00007ff8e9710000 - 0x00007ff8e9722000 	c:\Python313\DLLs\_hashlib.pyd
+0x00007ff8e89c0000 - 0x00007ff8e89c8000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\tornado\speedups.pyd
+0x00007ff8cca30000 - 0x00007ff8cca52000 	c:\Python313\DLLs\_ctypes.pyd
+0x00007ff8f28d0000 - 0x00007ff8f29fb000 	C:\WINDOWS\System32\ole32.dll
+0x00007ff8d32f0000 - 0x00007ff8d32fb000 	c:\Python313\DLLs\libffi-8.dll
+0x00007ff8d4960000 - 0x00007ff8d49a5000 	c:\Python313\DLLs\_decimal.pyd
+0x00007ff8e89b0000 - 0x00007ff8e89b8000 	c:\Python313\DLLs\_uuid.pyd
+0x00007ff8f3040000 - 0x00007ff8f37ae000 	C:\WINDOWS\System32\shell32.DLL
+0x00007ff8e8660000 - 0x00007ff8e8680000 	c:\Python313\DLLs\_sqlite3.pyd
+0x00007ff8b6380000 - 0x00007ff8b6503000 	c:\Python313\DLLs\sqlite3.dll
+0x00007ff8cfdd0000 - 0x00007ff8cfe03000 	c:\Python313\DLLs\pyexpat.pyd
+0x00007ff8ce790000 - 0x00007ff8ce83f000 	c:\Python313\DLLs\unicodedata.pyd
+0x00007ff8efbe0000 - 0x00007ff8efbf2000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff8ef6f0000 - 0x00007ff8ef78e000 	C:\WINDOWS\system32\uxtheme.dll
+0x00007ff8f2820000 - 0x00007ff8f28c9000 	C:\WINDOWS\System32\clbcatq.dll
+0x00007ff8dcb90000 - 0x00007ff8dcbaf000 	C:\WINDOWS\SYSTEM32\amsi.dll
+0x00007ff8f1c30000 - 0x00007ff8f1c5e000 	C:\WINDOWS\SYSTEM32\USERENV.dll
+0x00007ff8f1c70000 - 0x00007ff8f1c94000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007ff8dc9d0000 - 0x00007ff8dca68000 	C:\Program Files\AhnLab\V3IS90\AMSI\AMSI0001\v3amsi64.dll
+0x00007ff8e8860000 - 0x00007ff8e8874000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\psutil\_psutil_windows.pyd
+0x00007ff8f2ed0000 - 0x00007ff8f2ed8000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ff8d6320000 - 0x00007ff8d6371000 	C:\WINDOWS\SYSTEM32\pdh.dll
+0x00007ff8f1270000 - 0x00007ff8f12bb000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ff8f1140000 - 0x00007ff8f1152000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ff8ed0c0000 - 0x00007ff8ed0d4000 	C:\WINDOWS\SYSTEM32\wtsapi32.dll
+0x00007ff8f3fe0000 - 0x00007ff8f3fe8000 	C:\WINDOWS\System32\NSI.dll
+0x00007ff8ec1d0000 - 0x00007ff8ec1e7000 	C:\WINDOWS\SYSTEM32\dhcpcsvc6.DLL
+0x00007ff8ebd40000 - 0x00007ff8ebd5d000 	C:\WINDOWS\SYSTEM32\dhcpcsvc.DLL
+0x00007ff8f11a0000 - 0x00007ff8f126a000 	C:\WINDOWS\SYSTEM32\DNSAPI.dll
+0x00007ff8ccb10000 - 0x00007ff8ccb77000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_cython.cp313-win_amd64.pyd
+0x00007ff8cad60000 - 0x00007ff8cadba000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\debugpy\_vendored\pydevd\_pydevd_sys_monitoring\_pydevd_sys_monitoring_cython.cp313-win_amd64.pyd
+0x00007ff8f4130000 - 0x00007ff8f41dd000 	C:\WINDOWS\System32\shcore.dll
+0x00007ff8e7cc0000 - 0x00007ff8e7ce1000 	c:\Python313\DLLs\_elementtree.pyd
+0x00007ff88b8f0000 - 0x00007ff88bd07000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\_core\_multiarray_umath.cp313-win_amd64.pyd
+0x00007ff8c7bd0000 - 0x00007ff8c7c5d000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy.libs\msvcp140-263139962577ecda4cd9469ca360a746.dll
+0x00007ff8886f0000 - 0x00007ff889a6b000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy.libs\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll
+0x00007ff8e7ca0000 - 0x00007ff8e7cbe000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\linalg\_umath_linalg.cp313-win_amd64.pyd
+0x00007ff8cfd70000 - 0x00007ff8cfd94000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\_lib\_ccallback_c.cp313-win_amd64.pyd
+0x00007ff8cca80000 - 0x00007ff8ccaac000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\bit_generator.cp313-win_amd64.pyd
+0x00007ff8cc390000 - 0x00007ff8cc3b9000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_common.cp313-win_amd64.pyd
+0x00007ff8b8d30000 - 0x00007ff8b8dc7000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\mtrand.cp313-win_amd64.pyd
+0x00007ff8ca8b0000 - 0x00007ff8ca8e6000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_bounded_integers.cp313-win_amd64.pyd
+0x00007ff8e7c80000 - 0x00007ff8e7c98000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_mt19937.cp313-win_amd64.pyd
+0x00007ff8dce60000 - 0x00007ff8dce77000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_philox.cp313-win_amd64.pyd
+0x00007ff8d43a0000 - 0x00007ff8d43bb000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_pcg64.cp313-win_amd64.pyd
+0x00007ff8d3ea0000 - 0x00007ff8d3eb2000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_sfc64.cp313-win_amd64.pyd
+0x00007ff8b8c70000 - 0x00007ff8b8d23000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random\_generator.cp313-win_amd64.pyd
+0x00007ff8b8c20000 - 0x00007ff8b8c67000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\fft\_pocketfft_umath.cp313-win_amd64.pyd
+0x00007ff8dd480000 - 0x00007ff8dd487000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\charset_normalizer\md.cp313-win_amd64.pyd
+0x00007ff8cad30000 - 0x00007ff8cad54000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\charset_normalizer\md__mypyc.cp313-win_amd64.pyd
+0x00007ff88b4d0000 - 0x00007ff88b8eb000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\_sparsetools.cp313-win_amd64.pyd
+0x00007ff8a64a0000 - 0x00007ff8a655e000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\_csparsetools.cp313-win_amd64.pyd
+0x00007ff89a370000 - 0x00007ff89a425000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_fblas.cp313-win_amd64.pyd
+0x00007ff885eb0000 - 0x00007ff8871f2000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy.libs\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll
+0x00007ff88b2d0000 - 0x00007ff88b4cd000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_flapack.cp313-win_amd64.pyd
+0x00007ff8b6510000 - 0x00007ff8b65a3000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_cythonized_array_utils.cp313-win_amd64.pyd
+0x00007ff8a5580000 - 0x00007ff8a5608000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\cython_lapack.cp313-win_amd64.pyd
+0x00007ff8b59f0000 - 0x00007ff8b5a3a000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_solve_toeplitz.cp313-win_amd64.pyd
+0x00007ff8b5230000 - 0x00007ff8b5275000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_decomp_lu_cython.cp313-win_amd64.pyd
+0x00007ff8ac760000 - 0x00007ff8ac7a5000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_matfuncs_sqrtm_triu.cp313-win_amd64.pyd
+0x00007ff89a320000 - 0x00007ff89a361000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_matfuncs_expm.cp313-win_amd64.pyd
+0x00007ff88b1c0000 - 0x00007ff88b2ca000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_linalg_pythran.cp313-win_amd64.pyd
+0x00007ff88fe10000 - 0x00007ff88fe69000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\_decomp_update.cp313-win_amd64.pyd
+0x00007ff88fdc0000 - 0x00007ff88fe0c000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg\cython_blas.cp313-win_amd64.pyd
+0x00007ff88f160000 - 0x00007ff88f1ec000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_dsolve\_superlu.cp313-win_amd64.pyd
+0x00007ff88e0e0000 - 0x00007ff88e1ca000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_eigen\arpack\_arpack.cp313-win_amd64.pyd
+0x00007ff88e9d0000 - 0x00007ff88ea65000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_propack\_spropack.cp313-win_amd64.pyd
+0x00007ff88b120000 - 0x00007ff88b1b4000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_propack\_dpropack.cp313-win_amd64.pyd
+0x00007ff88b060000 - 0x00007ff88b117000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_propack\_cpropack.cp313-win_amd64.pyd
+0x00007ff88af90000 - 0x00007ff88b060000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_propack\_zpropack.cp313-win_amd64.pyd
+0x00007ff88af00000 - 0x00007ff88af85000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_shortest_path.cp313-win_amd64.pyd
+0x00007ff8c6250000 - 0x00007ff8c6284000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_tools.cp313-win_amd64.pyd
+0x00007ff88ae60000 - 0x00007ff88aefd000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_traversal.cp313-win_amd64.pyd
+0x00007ff88f110000 - 0x00007ff88f154000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_min_spanning_tree.cp313-win_amd64.pyd
+0x00007ff88ae00000 - 0x00007ff88ae55000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_flow.cp313-win_amd64.pyd
+0x00007ff88ada0000 - 0x00007ff88adf6000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_matching.cp313-win_amd64.pyd
+0x00007ff88ad50000 - 0x00007ff88ada0000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph\_reordering.cp313-win_amd64.pyd
+0x00007ff88aba0000 - 0x00007ff88ad46000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\_ckdtree.cp313-win_amd64.pyd
+0x00007ff88a980000 - 0x00007ff88aa92000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\_qhull.cp313-win_amd64.pyd
+0x00007ff8d3300000 - 0x00007ff8d3318000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\_lib\messagestream.cp313-win_amd64.pyd
+0x00007ff8c1da0000 - 0x00007ff8c1ddd000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\_voronoi.cp313-win_amd64.pyd
+0x00007ff8be120000 - 0x00007ff8be143000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\_distance_wrap.cp313-win_amd64.pyd
+0x00007ff8b2750000 - 0x00007ff8b278f000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\_hausdorff.cp313-win_amd64.pyd
+0x00007ff8b6350000 - 0x00007ff8b6373000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\special\libsf_error_state.dll
+0x00007ff88a800000 - 0x00007ff88a978000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\special\_ufuncs.cp313-win_amd64.pyd
+0x00007ff88a5b0000 - 0x00007ff88a7fd000 	C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\special\_ufuncs_cxx.cp313-win_amd64.pyd
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;c:\Python313;C:\WINDOWS\SYSTEM32;c:\Python313\DLLs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\zmq\backend\cython;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\tornado;C:\Program Files\AhnLab\V3IS90\AMSI\AMSI0001;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\psutil;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\debugpy\_vendored\pydevd\_pydevd_bundle;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\debugpy\_vendored\pydevd\_pydevd_sys_monitoring;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\_core;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy.libs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\linalg;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\_lib;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\random;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\numpy\fft;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\charset_normalizer;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\linalg;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy.libs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_dsolve;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_eigen\arpack;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\linalg\_propack;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\sparse\csgraph;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\special;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\spatial\transform;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\optimize;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\optimize\_trlib;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\optimize\_lsq;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\optimize\_highspy;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\_lib\_uarray;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\fft\_pocketfft;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\integrate;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\interpolate;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\stats;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\stats\_levy_stable;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\stats\_rcont;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\ndimage;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.5915_none_60b4b9d171f9c7c7;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\regex;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\__check_build;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\.libs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\pandas\_libs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\pandas\_libs\tslibs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\pandas\_libs\window;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\pandas.libs;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\utils;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\preprocessing;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\feature_extraction;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\metrics\cluster;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\metrics;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\metrics\_pairwise_distances_reduction;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\linear_model;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\_loss;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\svm;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\scipy\io\matlab;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\sklearn\datasets;C:\Python313\tcl\reg1.3;C:\Windows\System32\IME\IMEKR;C:\Windows\System32\IME\shared;C:\Users\user\AppData\Roaming\Python\Python313\site-packages;C:\Program Files\Java\jdk-17\bin\server;C:\Program Files\Java\jdk-17\bin
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF8 -ea -Xmx1024m 
+java_command: <unknown>
+java_class_path (initial): C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\bin;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\aho-corasick.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\jhannanum-0.8.4.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\kkma-2.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\komoran-3.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\open-korean-text-2.1.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\scala-library-2.12.3.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\shineware-common-1.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\shineware-ds-1.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\snakeyaml-1.12.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\twitter-text-1.14.7.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\jhannanum-0.8.4.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\kkma-2.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\aho-corasick.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\shineware-common-1.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\shineware-ds-1.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\komoran-3.0.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\snakeyaml-1.12.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\scala-library-2.12.3.jar;C:\Users\user\AppData\Roaming\Python\Python313\site-packages\konlpy\java\open-korean-text-2.1.0.jar;C:\Users\user\AppData\Roaming\Python\Python3
+Launcher Type: generic
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 268435456                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 1073741824                                {product} {command line}
+   size_t MaxNewSize                               = 643825664                                 {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 1073741824                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk-17
+PATH=c:\Python313;c:\Users\user\AppData\Roaming\Python\Python313\Scripts;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\libnvvp;C:\Python313\Scripts\;C:\Python313\;C:\Program Files\Java\jdk-17\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2024.3.0\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Users\user\anaconda3;C:\Users\user\anaconda3\Library\mingw-w64\bin;C:\Users\user\anaconda3\Library\usr\bin;C:\Users\user\anaconda3\Library\bin;C:\Users\user\anaconda3\Scripts;C:\Users\user\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\user\AppData\Local\Programs\Python\Python39\;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\user\AppData\Local\Microsoft\WindowsApps;C:\Users\user\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\user\AppData\Roaming\npm;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\include;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\lib;;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\libnvvp;C:\Python313\Scripts\;C:\Python313\;C:\Program Files\Java\jdk-17\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2024.3.0\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Users\user\anaconda3;C:\Users\user\anaconda3\Library\mingw-w64\bin;C:\Users\user\anaconda3\Library\usr\bin;C:\Users\
+USERNAME=user
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 158 Stepping 13, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 21 days 1:20 hours
+
+CPU: total 8 (initial active 8) (8 cores per cpu, 1 threads per core) family 6 model 158 stepping 13 microcode 0xb8, cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, rtm, adx, fma, vzeroupper, clflush, clflushopt
+
+Memory: 4k page, system-wide physical 16322M (7178M free)
+TotalPageFile size 19780M (AvailPageFile size 5894M)
+current process WorkingSet (physical memory assigned to process): 344M, peak: 346M
+current process commit charge ("private bytes"): 934M, peak: 1032M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (17.0.12+8-LTS-286) for windows-amd64 JRE (17.0.12+8-LTS-286), built on Jun  5 2024 06:46:59 by "mach5one" with MS VC++ 17.6 (VS2022)
+
+END.
