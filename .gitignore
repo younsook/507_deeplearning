@@ -1,0 +1,11 @@
+
+# large artifacts
+*.pt
+*.pth
+*.tar.gz
+*.h5
+*.onnx
+*.pkl
+*.zip
+data/
+.ipynb_checkpoints/
